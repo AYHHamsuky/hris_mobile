@@ -142,6 +142,21 @@ class AppL10nHa extends AppL10n {
   }
 
   @override
+  String leaveCarryoverIncludes(Object days, Object year, Object date) {
+    return 'Ya haɗa da kwanaki $days da aka ɗauko daga $year — a yi amfani da su kafin $date';
+  }
+
+  @override
+  String leaveCarryoverLeft(Object left, Object days, Object date) {
+    return 'Saura kwanaki $left cikin $days da aka ɗauko — a yi amfani da su kafin $date';
+  }
+
+  @override
+  String leaveCarryoverExpired(Object days, Object date) {
+    return 'Kwanaki $days da aka ɗauko sun ƙare a ranar $date';
+  }
+
+  @override
   String get leaveNoApps => 'Babu wani aikace-aikace tukuna.';
 
   @override

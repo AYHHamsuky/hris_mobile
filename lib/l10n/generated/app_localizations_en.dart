@@ -142,6 +142,21 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String leaveCarryoverIncludes(Object days, Object year, Object date) {
+    return 'Includes $days day(s) carried over from $year — use by $date';
+  }
+
+  @override
+  String leaveCarryoverLeft(Object left, Object days, Object date) {
+    return '$left of $days carried-over day(s) left — use by $date';
+  }
+
+  @override
+  String leaveCarryoverExpired(Object days, Object date) {
+    return '$days carried-over day(s) expired on $date';
+  }
+
+  @override
   String get leaveNoApps => 'No leave applications yet.';
 
   @override
