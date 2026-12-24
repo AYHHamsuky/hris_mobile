@@ -9,20 +9,6 @@ import 'notification_repository.dart';
 class NotificationsPage extends ConsumerWidget {
   const NotificationsPage({super.key});
 
-  IconData _iconFor(String type) {
-    if (type.startsWith('task.')) return Icons.task_alt;
-    if (type.startsWith('leave.')) return Icons.calendar_month;
-    if (type.startsWith('milestone.')) return Icons.flag_outlined;
-    return Icons.notifications;
-  }
-
-  Color _colorFor(String type) {
-    if (type.startsWith('task.')) return Colors.blue;
-    if (type.startsWith('leave.')) return Colors.green;
-    if (type.startsWith('milestone.')) return Colors.purple;
-    return Colors.grey;
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final result = ref.watch(notificationsProvider);
