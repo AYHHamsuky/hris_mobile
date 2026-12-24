@@ -8,6 +8,11 @@ class LeaveBalance {
     required this.daysRemaining,
     required this.requiresDocument,
     required this.requiresReliever,
+    this.carriedOverDays = 0,
+    this.carriedOverFromYear,
+    this.carryoverLeft = 0,
+    this.carryoverExpiresOn,
+    this.carryoverExpiredDays = 0,
   });
 
   final int leaveTypeId;
@@ -19,6 +24,19 @@ class LeaveBalance {
   final bool requiresDocument;
   final bool requiresReliever;
 
+  /// Unused annual leave brought forward from last year (at most 10 days).
+  final int carriedOverDays;
+  final int? carriedOverFromYear;
+
+  /// Carried-over days not yet used; 0 once the deadline has passed.
+  final int carryoverLeft;
+
+  /// Last day the carried-over days can be used (yyyy-MM-dd), normally 31 March.
+  final String? carryoverExpiresOn;
+
+  /// Carried-over days that lapsed unused after the deadline.
+  final int carryoverExpiredDays;
+
   factory LeaveBalance.fromJson(Map<String, dynamic> j) => LeaveBalance(
         leaveTypeId: j['leave_type_id'] as int,
         leaveTypeName: j['leave_type_name'] as String,
@@ -28,6 +46,11 @@ class LeaveBalance {
         daysRemaining: j['days_remaining'] as int? ?? 0,
         requiresDocument: j['requires_document'] as bool? ?? false,
         requiresReliever: j['requires_reliever'] as bool? ?? true,
+        carriedOverDays: j['carried_over_days'] as int? ?? 0,
+        carriedOverFromYear: j['carried_over_from_year'] as int?,
+        carryoverLeft: j['carryover_left'] as int? ?? 0,
+        carryoverExpiresOn: j['carryover_expires_on'] as String?,
+        carryoverExpiredDays: j['carryover_expired_days'] as int? ?? 0,
       );
 }
 

@@ -343,6 +343,24 @@ abstract class AppL10n {
   /// **'{taken} taken · {pending} pending · {allowed} allowed'**
   String leaveTaken(Object taken, Object pending, Object allowed);
 
+  /// No description provided for @leaveCarryoverIncludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {days} day(s) carried over from {year} — use by {date}'**
+  String leaveCarryoverIncludes(Object days, Object year, Object date);
+
+  /// No description provided for @leaveCarryoverLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {days} carried-over day(s) left — use by {date}'**
+  String leaveCarryoverLeft(Object left, Object days, Object date);
+
+  /// No description provided for @leaveCarryoverExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} carried-over day(s) expired on {date}'**
+  String leaveCarryoverExpired(Object days, Object date);
+
   /// No description provided for @leaveNoApps.
   ///
   /// In en, this message translates to:

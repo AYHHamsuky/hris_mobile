@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import 'carryover_note.dart';
 import 'leave_models.dart';
 import 'leave_repository.dart';
 
@@ -112,6 +113,7 @@ class _BalanceTile extends StatelessWidget {
               const SizedBox(height: 4),
               Text('${b.daysTaken} taken · ${b.daysPending} pending · ${b.daysAllowed} allowed',
                   style: const TextStyle(fontSize: 11, color: Colors.black54)),
+              CarryoverNote(b),
             ],
           ),
         ),
